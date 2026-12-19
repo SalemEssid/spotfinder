@@ -1,7 +1,9 @@
 // Step 1 of npm run demo:video: one WAV per narration line, and demo-video/audio/durations.json (the recorder waits
-// for each line). Uses the speech engine built into Windows, offline: `onecore [voice]` (default Microsoft Mark),
-// or `sapi` for the older desktop voices.
-import { execFileSync } from 'node:child_process';
+// for each line). Engines:
+//   node tts.mjs onecore ["Microsoft Zira"]   Windows' built-in voices, offline (RATE and PITCH env variables)
+//   node tts.mjs piper <piper.exe> <voice.onnx>   Piper (https://github.com/rhasspy/piper), a natural offline voice
+//   node tts.mjs sapi                             the older Windows desktop voice
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +11,7 @@ import { SEGMENTS } from './narration.mjs';
 
 const OUT = fileURLToPath(new URL('../../demo-video/audio/', import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
-const [engine = 'onecore', voiceArg] = process.argv.slice(2);
+const [engine, piperExe, voice] = process.argv.slice(2);
 
 function wavSeconds(file) {
   const b = fs.readFileSync(file);
@@ -25,9 +27,34 @@ function wavSeconds(file) {
 }
 
 const durations = {};
-if (engine === 'onecore') {
+if (engine === 'piper') {
+  for (const s of SEGMENTS) {
+    const file = path.join(OUT, s.id + '.wav');
+    const r = spawnSync(
+      piperExe,
+      [
+        '--model',
+        voice,
+        '--output_file',
+        file,
+        '--length_scale',
+        '1.06',
+        '--sentence_silence',
+        '0.35',
+      ],
+      {
+        input: s.say,
+        cwd: path.dirname(piperExe),
+        encoding: 'utf8',
+      },
+    );
+    if (r.status !== 0) throw new Error('piper failed on ' + s.id + ': ' + r.stderr);
+    durations[s.id] = wavSeconds(file);
+    console.log(s.id, durations[s.id].toFixed(2) + ' s');
+  }
+} else if (engine === 'onecore') {
   // Windows OneCore voice (built in), through the WinRT speech API.
-  const voiceName = voiceArg || 'Microsoft Mark';
+  const voiceName = piperExe || 'Microsoft Zira';
   const list = SEGMENTS.map((s) => ({ file: path.join(OUT, s.id + '.wav'), text: s.say }));
   const json = path.join(OUT, 'onecore-input.json');
   fs.writeFileSync(json, JSON.stringify(list), 'utf8');
@@ -39,7 +66,8 @@ function Await($op, [Type]$t) { $task = $asTask.MakeGenericMethod($t).Invoke($nu
 [Windows.Storage.Streams.DataReader,Windows.Storage.Streams,ContentType=WindowsRuntime] | Out-Null
 $synth = New-Object Windows.Media.SpeechSynthesis.SpeechSynthesizer
 $synth.Voice = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -eq '${voiceName}' } | Select-Object -First 1
-$synth.Options.SpeakingRate = 0.96
+$synth.Options.SpeakingRate = ${process.env.RATE || 0.9}
+$synth.Options.AudioPitch = ${process.env.PITCH || 0.95}
 $items = Get-Content -Raw -Encoding UTF8 '${json}' | ConvertFrom-Json
 foreach ($i in $items) {
   $stream = Await ($synth.SynthesizeTextToStreamAsync($i.text)) ([Windows.Media.SpeechSynthesis.SpeechSynthesisStream])

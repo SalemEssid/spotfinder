@@ -189,6 +189,9 @@ for (const p of ['/explorer?bruit=silencieux', '/explorer?bruit=silencieux&wifi=
 await appFrame().goto('about:blank');
 await page.waitForTimeout(500);
 await st('reset');
+// Load the home page now, behind the opening scene, so the browser frame never appears empty.
+await appFrame().goto(BASE + '/', { waitUntil: 'networkidle', timeout: 90000 });
+await page.waitForTimeout(1500);
 
 // ---------------------------------------------------------------- screencast
 const cdp = await context.newCDPSession(page);
@@ -206,7 +209,7 @@ cdp.on('Page.screencastFrame', async ({ data, sessionId }) => {
 });
 await cdp.send('Page.startScreencast', {
   format: 'jpeg',
-  quality: 90,
+  quality: 84,
   maxWidth: 1920,
   maxHeight: 1080,
   everyNthFrame: 1,
@@ -283,9 +286,7 @@ try {
   await st('intro', 9);
   await st('main', true);
   await st('chapter', '1', 'Home');
-  await wait(1300);
-  await appFrame().goto(BASE + '/', { waitUntil: 'networkidle' });
-  await wait(600);
+  await wait(1400);
   s = speak('layout');
   await st('pulseSide', true);
   await wait(3500);
@@ -436,6 +437,7 @@ try {
   await st('outro', 3);
   await wait(500);
   s = speak('outro3', true);
+  await wait(300); // after the subtitle's own fade-in delay
   await st('sub', ''); // the big "Thanks for watching!" is already on screen
   await s.done;
   await wait(2600);
