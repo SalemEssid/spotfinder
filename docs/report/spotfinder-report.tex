@@ -1,0 +1,1034 @@
+% SpotFinder: project report (Projet Web, Objectives 3 and 4), Group 6.
+% Compile with pdfLaTeX (Overleaf's default), twice so the contents and references are filled in.
+% The screenshots are in img/, next to this file.
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encoding and fonts ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% ---------- Page layout ----------
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+
+% ---------- Colours, tables, figures, code ----------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{listings}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+
+% ---------- Style guide colours (Objective 2) ----------
+\definecolor{vertcanard}{HTML}{16706B}
+\definecolor{encre}{HTML}{172A2E}
+\definecolor{sable}{HTML}{F6F4EE}
+\definecolor{menthe}{HTML}{7FD1C3}
+\definecolor{surface}{HTML}{FDFCF8}
+\definecolor{bordure}{HTML}{DDD8CC}
+\definecolor{texte2}{HTML}{4A5560}
+\definecolor{orangetexte}{HTML}{B5530F}
+\definecolor{bandmuted}{HTML}{B9C8C5}
+\definecolor{code}{HTML}{EEEBE2}
+\definecolor{calmebg}{HTML}{D7EDE8}
+\definecolor{calmetxt}{HTML}{0F5A55}
+\definecolor{moderebg}{HTML}{F4E5BF}
+\definecolor{moderetxt}{HTML}{6B4C00}
+\definecolor{saturebg}{HTML}{F6DFCB}
+\definecolor{saturetxt}{HTML}{8A3E0B}
+
+\hypersetup{
+  colorlinks=true, linkcolor=encre, urlcolor=vertcanard, citecolor=encre, unicode=true,
+  pdftitle={SpotFinder: project report},
+  pdfauthor={Group 6: Salem Essid, Hajer Kammoun}
+}
+
+% ---------- Headings, header and footer ----------
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\color{encre}\Large\bfseries\sffamily}{\color{vertcanard}\thesection}{0.8em}{}
+\titleformat{\subsection}{\color{encre}\large\bfseries\sffamily}{\color{vertcanard}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\color{encre}\normalsize\bfseries\sffamily}{}{0em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{texte2}SpotFinder · Project report}
+\fancyhead[R]{\small\color{texte2}Group 6 · Projet Web, SUP’COM}
+\fancyfoot[C]{\small\color{texte2}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt, topsep=4pt}
+\captionsetup{font=small, labelfont=bf}
+\captionsetup[sub]{font=small}
+\graphicspath{{img/}}
+
+% ---------- Code ----------
+\lstset{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  backgroundcolor=\color{code}, frame=single, rulecolor=\color{bordure},
+  framesep=6pt, xleftmargin=6pt, xrightmargin=6pt, breaklines=true, showstringspaces=false,
+  upquote=true, aboveskip=8pt, belowskip=8pt
+}
+
+% ---------- Helpers ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{#1}}                 % identifiers and short code
+\newcommand{\file}[1]{\nolinkurl{#1}}             % file paths and routes (can break at / and .)
+\newcommand{\chip}[3]{\colorbox{#1}{\textcolor{#2}{\small\bfseries #3}}}
+\newcommand{\done}{\chip{calmebg}{calmetxt}{Done}}
+\newcommand{\tgroup}[1]{\multicolumn{4}{@{}l}{\color{vertcanard}\small\bfseries\MakeUppercase{#1}}\\}
+\newcommand{\shot}[2][width=0.99\linewidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{bordure}{white}{\includegraphics[#1]{#2}}}}
+\newcommand{\keyfig}[1]{{\color{menthe}\sffamily\bfseries\fontsize{20}{24}\selectfont #1}}
+\newcommand{\keylabel}[1]{{\color{bandmuted}\small\raggedright #1\par}}
+\newtcolorbox{callout}[1][vertcanard]{colback=#1!8!white, colframe=#1, boxrule=0pt, leftrule=3pt,
+  sharp corners, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\begin{document}
+
+% =====================================================================
+% Title page
+% =====================================================================
+\begin{titlepage}
+\setlength{\fboxsep}{0pt}%
+\noindent\colorbox{encre}{%
+\begin{minipage}{\linewidth}
+\vspace*{1.4cm}
+\hspace*{0.9cm}%
+\begin{minipage}{\dimexpr\linewidth-1.8cm\relax}
+{\color{menthe}\sffamily\bfseries\small PROJET WEB · OBJECTIVES 3 AND 4 · PROJECT REPORT\par}
+\vspace{12pt}
+{\color{sable}\sffamily\bfseries\fontsize{50}{56}\selectfont SpotFinder\par}
+\vspace{14pt}
+{\color{bandmuted}\Large Find a place to work, right now.\par}
+\vspace{6pt}
+{\color{bandmuted}\large A collaborative web app with live crowd levels for places to study near SUP’COM.\par}
+\vspace{1.2cm}
+\begin{tabular}{@{}*{5}{p{2.55cm}}@{}}
+\keyfig{168} & \keyfig{94--100} & \keyfig{0} & \keyfig{5} & \keyfig{100 kB}\\[4pt]
+\keylabel{automated tests, all passing} &
+\keylabel{Lighthouse desktop performance on 4 pages} &
+\keylabel{axe-core accessibility violations on 12 pages} &
+\keylabel{browsers tested on the production build} &
+\keylabel{of JavaScript and CSS on first load (gzip)}
+\end{tabular}
+\end{minipage}
+\par\vspace*{1.4cm}
+\end{minipage}}
+
+\vspace{1.6cm}
+\noindent
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3.6cm}p{12.2cm}@{}}
+\color{texte2}Team & \textbf{Group 6} · Salem Essid, Hajer Kammoun\\
+\color{texte2}Course & Projet Web, SUP’COM · Dr. Maroua Nouioua\\
+\color{texte2}Objective 4 brief & Finalisation du développement frontend et optimisation du site\\
+\color{texte2}Academic year & 2025/2026\\
+\color{texte2}Repository & \url{https://github.com/SalemEssid/spotfinder} (private)\\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+\vfill
+{\small\color{texte2} The figures in this report come from the repository: the test runs, \file{docs/lighthouse/summary.json} and the Git history. The screenshots were taken from the production build with the demo data.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Summary}\label{sec:summary}
+% =====================================================================
+
+SpotFinder helps students and remote workers find a place to study or work right now: a quiet café, a library or a coworking space. Users filter places by noise, Wi-Fi, power outlets, budget and opening hours, see them on a map, and see a live crowd level reported by the community. We call that the \emph{Live Meter}.
+
+\textbf{Objective 3} delivered the working site: an Angular front end, an Express API and a PostgreSQL database, with every page of the sitemap from Objective 2. All the priority 1 and priority 2 features from our brief work with real data from the API.
+
+\textbf{Objective 4} finished and polished it. We added review editing, so users can now create and update data. We built shared form components that all five forms use, and added loading states and light animations. We measured the site with Lighthouse and made the fixes the report called for: desktop performance went from 60 to 94 on the Explorer and from 58 to 100 on the place page. Prettier and stricter TypeScript now check the code, and we ran the full test suite in five browsers on the production build. That run found one real bug, a blank page in Safari’s engine. It is now fixed, and a test covers it.
+
+\begin{description}[leftmargin=0pt, labelsep=0.5em]
+  \item[What works.] 11 routes, 22 API endpoints, sign-up and login, favourites, reviews you can create, edit and delete, live crowd reports, adding a place, and a contact form.
+  \item[How we checked it.] 73 server tests, 75 Angular tests and 20 end-to-end scenarios in Chrome, Edge, Firefox, WebKit and on a phone viewport, plus an accessibility audit.
+  \item[What is left.] Mobile Lighthouse performance is 71 to 86 because Angular takes time to start on a slow CPU. Places marked “à vérifier” have no moderation screen yet.
+\end{description}
+
+% =====================================================================
+\section{Context and goals}\label{sec:context}
+% =====================================================================
+
+Students at SUP’COM and remote workers in Ariana and Tunis often lose time looking for a place to work: the café is full, the Wi-Fi is slow, or there is no outlet. Existing map apps show opening hours and ratings, but not whether a place is quiet or packed at this moment. Our value proposition is to \textbf{find a suitable spot in under 30 seconds}. The target users are students and remote workers aged 18 to 35.
+
+\subsection{The four objectives of the course}
+
+\begin{xltabular}{\linewidth}{@{}P{3.3cm}YY@{}}
+\toprule
+\textbf{Objective} & \textbf{Content} & \textbf{Where it is in the project}\\
+\midrule
+\endhead
+1 · Requirements & The idea, the requirements, the data model and the technical stack & The entities kept in \file{001_initial_schema.sql}\\
+2 · Design & Sitemap, wireframes, Figma mockups and the style guide & \file{docs/design/}, \file{styles/_tokens.scss}\\
+3 · Main features & A working site with dynamic pages, a back end, forms, state and tests & Phases 0 to 7, sections \ref{sec:product} to \ref{sec:api}\\
+4 · Finalisation & Finished pages and components, data updates, UX, performance, clean code & Sections \ref{sec:checklist} and \ref{sec:o4}\\
+\bottomrule
+\end{xltabular}
+
+\subsection{The three key user journeys}
+
+Our brief set three journeys that must work end to end. An end-to-end test runs each one in every browser.
+
+\begin{xltabular}{\linewidth}{@{}P{3.8cm}Yr@{}}
+\toprule
+\textbf{Journey} & \textbf{Steps} & \textbf{Clicks}\\
+\midrule
+\endhead
+Find a quiet spot & Home $\rightarrow$ search or quick filter $\rightarrow$ the Explorer shows matching places & 2\\
+Report the crowd level & Home $\rightarrow$ Explorer $\rightarrow$ place page $\rightarrow$ “Je suis ici” $\rightarrow$ choose a level $\rightarrow$ the meter updates & 3\\
+Find my favourites & Header $\rightarrow$ Espace membre $\rightarrow$ Favoris & 2\\
+\bottomrule
+\end{xltabular}
+
+% =====================================================================
+\section{Objective 4 checklist}\label{sec:checklist}
+% =====================================================================
+
+Each requirement of the Objective 4 brief (“Finalisation du développement frontend et optimisation du site”), what we did, and where to check it. Section~\ref{sec:o4} gives the detail.
+
+\begin{xltabular}{\linewidth}{@{}P{3.4cm}YP{3.1cm}l@{}}
+\toprule
+\textbf{The brief asks for} & \textbf{What we did} & \textbf{Check it in} & \textbf{Status}\\
+\midrule
+\endhead
+\tgroup{Finalising pages and components}
+All the pages of the sitemap & 11 routes: home, Explorer, place page, add a place, the 3 member pages, login, sign-up, about/contact and a 404 page & \file{app.routes.ts} & \done\\
+Modular, reusable components & 18 shared components, including the new \code{FormFieldComponent} and \code{SpinnerComponent}, used by all 5 forms & \file{client/src/app/components/} & \done\\
+Complete routing & Lazy-loaded routes, a guard on the member area, return to the requested page after login, focus moved to the content on each page change & \file{auth.guard.ts} & \done\\
+Consistent design per the style guide & Every colour, radius and font size comes from one tokens file; no hard-coded colours in components & \file{styles/_tokens.scss} & \done\\
+Logical folders and naming conventions & \file{pages/}, \file{components/}, \file{services/}, \file{models/}, \file{utils/}; Angular’s \file{.component.ts} naming & Section~\ref{sec:architecture} & \done\\
+\midrule
+\tgroup{Dynamic data}
+Connect to a real API or a mock API & A real REST API (Express 5) and a PostgreSQL 17 database, 22 endpoints & Section~\ref{sec:api} & \done\\
+Display, create and \textbf{update} data & New in Objective 4: editing a review (\code{PUT /api/reviews/:id}). Users already created accounts, places, reviews, reports, favourites and messages & Section~\ref{sec:o4-update} & \done\\
+\midrule
+\tgroup{User experience}
+Light animations & Staggered fade-in of place lists, meter count-up, sliding sheet, page cross-fade, pulsing pins; all off with reduced motion & Section~\ref{sec:o4-ux} & \done\\
+Loading states & Skeleton cards, spinner and “Envoi…” in submit buttons, designed empty and error states & Section~\ref{sec:o4-ux} & \done\\
+Responsive navigation & Bottom tab bar on phones, list/map toggle; tested at 375, 768 and 1440\,px & Section~\ref{sec:o4-ux} & \done\\
+Accessibility fixes & ARIA wiring on every field, \code{role="meter"}, live regions, contrast $\geq$\,4.5:1, no text below 14\,px & Section~\ref{sec:a11y} & \done\\
+\midrule
+\tgroup{Performance and code quality}
+Optimise images, icons, static files & SVG illustrations instead of photos, only the icons we use are shipped, self-hosted fonts, gzip, long caching & Section~\ref{sec:o4-perf} & \done\\
+Reduce the bundle (lazy loading) & Each page is its own file (1 to 11\,kB); the map library (40\,kB) loads only when a map is shown & Section~\ref{sec:o4-perf} & \done\\
+Lighthouse score & Measured on 4 pages, mobile and desktop, median of 3 runs; desktop 94 to 100 & \file{docs/lighthouse/} & \done\\
+Clean code, no unused imports & The build now fails on any unused variable or import; comments explain the reasons & \file{tsconfig.json} & \done\\
+ESLint or Prettier & Both. \code{npm run lint} checks formatting, ESLint and types on both sides & \code{npm run lint} & \done\\
+\midrule
+\tgroup{Advice}
+Test several browsers and screen sizes & Chrome, Edge, Firefox, WebKit and a phone (Pixel 7), on the production build & Section~\ref{sec:browsers} & \done\\
+Teamwork and roles & Two members with separate areas; one branch per feature & Section~\ref{sec:teamwork} & \done\\
+\bottomrule
+\end{xltabular}
+
+% =====================================================================
+\section{The product}\label{sec:product}
+% =====================================================================
+
+Every page of the sitemap is at most 3 clicks from the home page and is fed by the API. The interface is in French; code, comments and commits are in English.
+
+\begin{figure}[htbp]
+\centering
+\shot{02-explorer.png}
+\caption{Explorer (1440\,px). The list and the map stay in sync: hovering a card highlights its pin and the reverse. The filters are stored in the URL, so a search can be shared and survives a refresh.}
+\label{fig:explorer}
+\end{figure}
+
+\subsection{Pages}
+
+\begin{xltabular}{\linewidth}{@{}P{3.6cm}P{3.6cm}Y@{}}
+\toprule
+\textbf{Page} & \textbf{Route} & \textbf{Content}\\
+\midrule
+\endhead
+Accueil (home) & \file{/} & Search, quick filters, places “Près de SUP’COM” with their crowd level, recent activity\\
+Explorer & \file{/explorer} & List and map in sync, filters in the URL, list/map toggle on phones\\
+Fiche d’un lieu (place page) & \file{/lieux/:id} & Details, equipment, opening hours, ratings per criterion, reviews, Live Meter, “Je suis ici”, favourite button, map and directions\\
+Ajouter un lieu (add a place) & \file{/ajouter} & Form with the pin placed on a map, opening hours per day with several time slots\\
+Espace membre (member area) & \file{/compte/profil}, \file{/favoris}, \file{/avis} & Profile and counters, favourites, my reviews with edit and delete (login required)\\
+Connexion, Inscription & \file{/connexion}, \file{/inscription} & Validated forms; after login the user returns to the page they asked for\\
+À propos, Contact & \file{/a-propos} & How the meter works, contact form, legal notice\\
+Page not found & any other path & A friendly 404 page with links back\\
+\bottomrule
+\end{xltabular}
+
+\subsection{Features by priority}
+
+\subsubsection{Priority 1: must work perfectly}
+\begin{itemize}
+  \item \textbf{Explorer:} cards and a Leaflet map in sync; clicking a pin scrolls the list to that place.
+  \item \textbf{Filters:} noise (Silencieux, Modéré, Animé), fast Wi-Fi, outlets, air conditioning, budget (free, under 3\,DT, under 6\,DT), open now, and a text search that ignores accents. The search waits 300\,ms after the last key.
+  \item \textbf{Place page:} today’s opening hours in bold, rating bars per criterion, reviews, favourites.
+  \item \textbf{Live Meter:} see section~\ref{sec:live-meter}.
+\end{itemize}
+
+\subsubsection{Priority 2: required for the deliverable}
+\begin{itemize}
+  \item \textbf{Accounts:} sign-up, login, logout, hashed passwords, a session cookie the page’s scripts cannot read.
+  \item \textbf{Member area:} editable name, favourites, my reviews.
+  \item \textbf{Reviews:} a 1–5 rating for Wi-Fi, quiet, outlets and price, plus a comment; one review per person and place.
+  \item \textbf{Add a place:} pin placed by click, keyboard or geolocation; new places are “À vérifier”.
+  \item \textbf{Contact form} and \textbf{toasts} (“Merci ! Affluence mise à jour.”, “Ajouté aux favoris.”) read out by screen readers.
+\end{itemize}
+
+\subsection{Screens}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{01-accueil.png}\caption{Home: search, quick filters and places near SUP’COM.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{03-fiche.png}\caption{Place page: the Live Meter with its source and reliability.}\end{subfigure}
+
+\medskip
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{08-favoris.png}\caption{Member area, favourites: 2 clicks from the header.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{09-ajouter.png}\caption{Add a place: pin on the map, several time slots per day.}\end{subfigure}
+
+\medskip
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{11-modifier-avis.png}\caption{My reviews, with “Modifier” (Objective 4).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{10-a-propos.png}\caption{About: how the meter works, then the contact form.}\end{subfigure}
+\caption{Desktop screens of the production build (1440\,px).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.27\linewidth}\centering\shot[height=5.8cm]{07-explorer-tablette.png}\caption{Tablet (768\,px).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.17\linewidth}\centering\shot[height=5.8cm]{04-fiche-mobile.png}\caption{Place page.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.17\linewidth}\centering\shot[height=5.8cm]{05-je-suis-ici-mobile.png}\caption{“Je suis ici”.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.17\linewidth}\centering\shot[height=5.8cm]{06-explorer-mobile-carte.png}\caption{Map view.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.17\linewidth}\centering\shot[height=5.8cm]{phone-explorer.png}\caption{List view.}\end{subfigure}
+\caption{Tablet and phone screens (390\,px).}
+\end{figure}
+
+% =====================================================================
+\section{The Live Meter}\label{sec:live-meter}
+% =====================================================================
+
+Our signature feature. Someone on site taps “Je suis ici” and says how crowded the place is. The estimate updates for everyone.
+
+\subsection{Reporting}
+
+A logged-in user picks one of three levels. Each level is stored as an occupancy percentage.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{User’s choice} & \textbf{Stored occupancy}\\
+\midrule
+\chip{calmebg}{calmetxt}{Calme} & 25\,\%\\
+\chip{moderebg}{moderetxt}{Moyen} & 55\,\%\\
+\chip{saturebg}{saturetxt}{Saturé} & 85\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One report per person and place every \textbf{15 minutes}. The server enforces it and answers \code{429} with the remaining wait, which the interface explains in a friendly sentence. A PostgreSQL lock (\code{pg\_advisory\_xact\_lock}) stops a double click from creating two reports.
+
+\subsection{Estimating}
+
+Only reports from the last 2 hours count, and recent ones count more. The weight $w_i$ of report $i$ decreases with its age $a_i$; $o_i$ is its occupancy:
+\[
+  w_i = e^{-a_i / 30\,\text{min}} \quad (\text{only reports with } a_i \leq 2\,\text{h}),
+  \qquad
+  \text{estimate} = \frac{\sum_i w_i\, o_i}{\sum_i w_i}
+\]
+
+The calculation is one pure function, \code{computeOccupancy(reports, now)}. It reads no database and no clock: the current time is passed in, so the tests always give the same result. All its numbers (the 30-minute decay, the 2-hour window, the 25/55/85 levels, the 40/70 thresholds, the 15-minute rule) live in one file, \file{live-meter.constants.ts}.
+
+\subsubsection{The worked example from our brief (a required unit test)}
+
+It is 15:00. Three reports were made today:
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Report at} & \textbf{Age at 15:00} & \textbf{Weight} & \textbf{Occupancy} & \textbf{Weight $\times$ occupancy}\\
+\midrule
+14:00 & 60 min & $e^{-2} \approx 0.135$ & 80\,\% & 10.83\\
+14:30 & 30 min & $e^{-1} \approx 0.368$ & 50\,\% & 18.39\\
+14:50 & 10 min & $e^{-1/3} \approx 0.717$ & 40\,\% & 28.66\\
+\midrule
+\textbf{Total} & & \textbf{1.220} & & \textbf{57.88}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Estimate $= 57.88 / 1.220 \approx$ \textbf{47\,\% · Modéré}. The oldest report, at 80\,\%, counts least, which is why the result is closer to the two recent reports.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.14cm, y=1cm]
+  \fill[calmebg]  (0,0)  rectangle (40,0.9);
+  \fill[moderebg] (40,0) rectangle (70,0.9);
+  \fill[saturebg] (70,0) rectangle (100,0.9);
+  \node[text=calmetxt,  font=\small\bfseries] at (20,0.45) {Calme};
+  \node[text=moderetxt, font=\small\bfseries] at (57,0.45) {Modéré};
+  \node[text=saturetxt, font=\small\bfseries] at (85,0.45) {Saturé};
+  \draw[encre, line width=1.4pt] (47,-0.15) -- (47,1.1);
+  \node[font=\footnotesize\bfseries, text=encre, above] at (47,1.1) {47\,\%};
+  \foreach \x in {0,40,70,100} \node[font=\footnotesize, text=texte2, below] at (\x,-0.05) {\x\,\%};
+\end{tikzpicture}
+\caption{The label thresholds: under 40\,\% is Calme, 40 to 69\,\% is Modéré, 70\,\% and above is Saturé. The black line marks the example estimate, 47\,\%.}
+\end{figure}
+
+\subsection{When there are no recent reports}
+\begin{itemize}
+  \item \textbf{Usual level:} the average for the same weekday and the same hour over the last 8 weeks, if there are at least 3 reports. It is labelled “Estimation habituelle”. Weekdays and hours use Tunis time.
+  \item \textbf{No data at all:} the meter says “Pas encore de signalement” (no report yet).
+\end{itemize}
+
+\subsection{Display}
+\begin{itemize}
+  \item The meter shows “$\approx$\,47\,\% · Modéré”. A colour always comes with a word, never alone.
+  \item The source is always visible, for example “3 signalements · il y a 10 min”, so users know how much to trust it.
+  \item A \textbf{reliability} level comes from the sum of the weights. One fresh report weighs about 1; one report from an hour ago weighs 0.14 and shows “Fiabilité faible” (low reliability).
+\end{itemize}
+
+\subsection{Optimistic update}
+
+After a report, the meter changes at once, before the server answers. A brand-new report weighs 1, so the screen computes
+\[
+  \text{new estimate} = \frac{\text{old estimate} \times \sum_i w_i + o_{\text{new}}}{\sum_i w_i + 1},
+\]
+which is exactly what the server will answer. In the example above, a new “Saturé” report gives $(57.88 + 85) / (1.220 + 1) \approx 64\,\%$. When the server answers, its value replaces the local one. If the request fails, the previous value comes back.
+
+% =====================================================================
+\section{Technical choices}\label{sec:stack}
+% =====================================================================
+
+The stack was presented in Objective 1: Angular, Leaflet, Node.js with Express, and PostgreSQL. Inside it, we chose simple, well-known tools that we can explain.
+
+\begin{xltabular}{\linewidth}{@{}P{2.6cm}P{5.4cm}Y@{}}
+\toprule
+\textbf{Layer} & \textbf{Choice} & \textbf{Why}\\
+\midrule
+\endhead
+Framework & Angular 22: standalone components, \code{OnPush}, no zone.js & Chosen in Objective 1; a clear, typed structure that suits a team project\\
+State & Signals in services & Simpler than NgRx for an app this size\\
+Async & RxJS only where time matters & \code{debounceTime} for the search, \code{switchMap} to cancel an outdated request\\
+Forms & Reactive Forms & Typed, testable validation; \code{FormArray} for the opening hours\\
+Map & Leaflet 1.9 and OpenStreetMap tiles & Free, no API key; used directly in one \code{MapViewComponent}\\
+Icons & Lucide & The style guide’s icon set; only the icons we use are shipped\\
+Fonts & Space Grotesk and DM Sans, self-hosted & The style guide’s fonts, without a third-party request that blocks the first paint\\
+API & Node.js 24 and Express 5, in TypeScript & Express 5 forwards errors from \code{async} handlers to one error handler\\
+Database & PostgreSQL 17 with parameterised SQL (\code{pg}) & Every query is visible and explainable; it is the SQL model of Objective 1\\
+Migrations & Plain \file{.sql} files and a small script & No hidden ORM behaviour\\
+Validation & Zod, with French messages & One schema gives both the runtime check and the TypeScript type\\
+Passwords & bcrypt (cost 10) & Slow hashing resists brute force\\
+Session & JWT in an \code{httpOnly}, \code{SameSite=Lax} cookie, 7 days & Scripts cannot read it (XSS), other sites do not send it (CSRF), no session table\\
+Security headers & helmet (CSP), restricted CORS, rate limits & Basic protections without heavy configuration\\
+Tests & Vitest on both sides, Supertest, Playwright with axe-core & One test runner everywhere; end-to-end tests in several browsers\\
+Development & npm workspaces, Docker Compose, the Angular dev proxy & \code{npm run dev} starts everything; the browser only talks to one address\\
+\bottomrule
+\end{xltabular}
+
+\begin{callout}
+\textbf{Why Docker, and why the dev proxy?} Docker runs the exact PostgreSQL version we use in one command, on any machine, without installing it. The Angular dev proxy forwards \file{/api/*} from port 4200 to Express on port 3000. For the browser everything comes from the same address, so the session cookie is sent automatically and no CORS setup is needed in development.
+\end{callout}
+
+% =====================================================================
+\section{Architecture}\label{sec:architecture}
+% =====================================================================
+
+The back end follows three layers, and each layer has one job. The front end keeps its state in services and reads its filters from the URL.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw=bordure, fill=surface, rounded corners=3pt, text width=13cm, inner xsep=8pt, inner ysep=6pt, align=left, font=\small},
+  db/.style={layer, draw=vertcanard, line width=0.8pt},
+  flow/.style={-{Stealth[length=2.2mm]}, vertcanard, line width=0.8pt},
+  lbl/.style={right, font=\footnotesize, text=texte2, text width=6.2cm, align=left},
+  node distance=10mm
+]
+  \node[layer] (app) {\textbf{Angular app}\quad Pages, shared components, services that hold state in signals};
+  \node[layer, below=of app] (routes) {\textbf{Routes}\quad HTTP only: Zod validation of the body and query, login check, status codes};
+  \node[layer, below=of routes] (services) {\textbf{Services}\quad Business rules: the 15-minute rule, who owns a review, the Live Meter (calls the pure \texttt{computeOccupancy})};
+  \node[layer, below=of services] (repos) {\textbf{Repositories}\quad SQL only, with \texttt{\$1, \$2} parameters; maps \texttt{snake\_case} columns to \texttt{camelCase} JSON};
+  \node[db, below=of repos] (db) {\textbf{PostgreSQL 17}\quad 8 tables, 4 enumerated types, constraints and indexes};
+  \draw[flow] (app) -- node[lbl] {JSON over HTTP on \texttt{/api/*}, session cookie sent automatically} (routes);
+  \draw[flow] (routes) -- node[lbl] {typed, validated input} (services);
+  \draw[flow] (services) -- node[lbl] {simple function calls} (repos);
+  \draw[flow] (repos) -- node[lbl] {parameterised queries} (db);
+\end{tikzpicture}
+\caption{The path of a request, from the browser to the database.}
+\end{figure}
+
+\subsection{Explorer data flow}
+
+Data moves in one direction only. The filter bar never changes the list directly: it changes the URL, and everything else follows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  n/.style={draw=bordure, fill=surface, rounded corners=6pt, text width=2.3cm, align=center, font=\small, inner sep=5pt, minimum height=1.2cm},
+  a/.style={-{Stealth[length=2mm]}, vertcanard, line width=0.8pt},
+  node distance=6mm
+]
+  \node[n] (u) {URL query params};
+  \node[n, right=of u] (f) {\texttt{filters} signal};
+  \node[n, right=of f] (r) {API request (\texttt{switchMap})};
+  \node[n, right=of r] (s) {\texttt{spots} signal};
+  \node[n, right=of s] (l) {list and map};
+  \draw[a] (u) -- (f);
+  \draw[a] (f) -- (r);
+  \draw[a] (r) -- (s);
+  \draw[a] (s) -- (l);
+\end{tikzpicture}
+\caption{The Explorer’s one-way data flow.}
+\end{figure}
+
+Because the URL is the only source of truth, a filtered search like \code{/explorer?bruit=silencieux\&wifi=1\&prises=1} can be shared, bookmarked and refreshed. \code{switchMap} cancels the previous request when a filter changes, so an old answer can never overwrite a newer one.
+
+\subsection{Folder structure}
+
+\begin{lstlisting}
+spotfinder/                      npm workspaces root
++-- client/src/app/              Angular
+|   +-- pages/                   one folder per route, lazy-loaded (8)
+|   +-- components/              shared UI components (18)
+|   +-- services/                AuthService, SpotService, ToastService...
+|   +-- models/                  types of the API responses
+|   +-- guards/ interceptors/ utils/
+|   +-- app.routes.ts
++-- client/src/styles/           _tokens.scss (style guide), shared styles
++-- server/src/
+|   +-- modules/<resource>/      routes -> service -> repository
+|   +-- live-meter/              computeOccupancy (pure), constants, tests
+|   +-- db/                      pool, migrations/*.sql, seed, cli
+|   +-- middleware/              auth, error handler
++-- server/test/                 API tests on a separate test database
++-- e2e/                         Playwright journeys and accessibility audit
++-- scripts/                     Lighthouse and screenshots
++-- docs/                        Figma exports, screenshots, reports, AI log
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Part} & \textbf{Files} & \textbf{Lines (TS, HTML, SCSS, SQL)}\\
+\midrule
+Client (\file{client/src}) & 100 & 9,835\\
+Server (\file{server/src}) & 40 & 3,234\\
+API tests (\file{server/test}) & 6 & 556\\
+End-to-end tests (\file{e2e}) & 3 & 263\\
+Scripts & 2 & 187\\
+\midrule
+\textbf{Total} & \textbf{151} & \textbf{14,075}\\
+\bottomrule
+\end{tabular}
+
+{\small\color{texte2} Client lines include its unit tests. Counted on the files tracked by Git.}
+\end{center}
+
+\subsection{Front-end rules}
+\begin{itemize}
+  \item Standalone components with \code{ChangeDetectionStrategy.OnPush} and \code{inject()}.
+  \item No logic in templates beyond display: derived values use \code{computed()}.
+  \item Every page handles loading, empty and error states, and survives a refresh, because its state comes from the URL or the API.
+  \item Leaflet is used directly through \code{MapViewComponent}, only in lazy-loaded routes.
+\end{itemize}
+
+% =====================================================================
+\section{Data model}\label{sec:data}
+% =====================================================================
+
+We kept the entities of Objective 1 and adjusted a few fields. The schema is in \file{001_initial_schema.sql}; Objective 4 added \file{002_review_updated_at.sql}.
+
+\begin{xltabular}{\linewidth}{@{}P{3.1cm}YY@{}}
+\toprule
+\textbf{Table} & \textbf{Main columns} & \textbf{Rules enforced by the database}\\
+\midrule
+\endhead
+\code{users} & id, name, email, password\_hash, role, created\_at & Unique lower-case e-mail; name 2 to 60 characters; role \code{user} or \code{admin}\\
+\code{spots} & id, name, type, address, area, latitude, longitude, description, status, created\_by, created\_at & Type and status are enumerated; coordinates within valid ranges\\
+\code{equipment} & spot\_id, wifi\_speed, outlets\_count, noise\_level, price\_level, air\_conditioning & One row per place; price level 0 to 3; noise is an enumerated type\\
+\code{opening\_hours} & spot\_id, weekday, opens\_at, closes\_at & Several slots per day allowed; closing after opening\\
+\code{live\_reports} & id, spot\_id, user\_id, occupancy, created\_at & Occupancy 0 to 100; two indexes for “recent reports of a place” and the 15-minute rule\\
+\code{reviews} & id, spot\_id, user\_id, rating\_wifi, rating\_calm, rating\_outlets, rating\_price, comment, created\_at, \textbf{updated\_at} & Ratings 1 to 5; comment up to 1000 characters; \textbf{one review per person and place}\\
+\code{favorites} & user\_id, spot\_id, created\_at & The pair is the primary key, so a favourite cannot be added twice\\
+\code{contact\_messages} & id, name, email, message, created\_at & Message up to 2000 characters\\
+\bottomrule
+\end{xltabular}
+
+\subsection{Changes from Objective 1}
+\begin{itemize}
+  \item \textbf{Opening hours became a table} instead of a text field. “Open now” is then a simple SQL condition, and a place can close at lunchtime with two slots.
+  \item \textbf{Enumerated types} for noise, place type, status and role, and \code{CHECK} constraints on ratings, occupancy and budget. The database refuses bad data even if a bug gets past the API.
+  \item \code{spots.area} (neighbourhood) for display and search.
+  \item \code{reviews.updated\_at} (Objective 4): \code{NULL} means never edited. Existing rows stay untouched.
+  \item Dates are \code{timestamptz}. Opening hours and “same weekday, same hour” use the \code{Africa/Tunis} time zone.
+\end{itemize}
+
+\subsection{Demo data}
+
+15 fictional places around El Ghazala, Ariana and Tunis, with realistic coordinates. The first four use the names from our mockups (Café Le Pupitre, Bibliothèque municipale, Salon de thé Nour, Espace coworking Ghazala). There are 9 accounts, about 30 reviews, 6 weeks of hourly crowd history and recent reports. The seed is deterministic, so everyone gets the same data. \code{npm run demo:refresh} regenerates only the recent reports before a demo, because reports expire after 2 hours.
+
+% =====================================================================
+\section{REST API}\label{sec:api}
+% =====================================================================
+
+22 endpoints, all under \file{/api}, with plural resource names. Responses are JSON and dates are ISO 8601. Query parameters are in French because they also appear in the Explorer URL that users share.
+
+{\small
+\begin{xltabular}{\linewidth}{@{}lP{4.9cm}cYP{2.4cm}@{}}
+\toprule
+\textbf{Method} & \textbf{Route} & \textbf{Login} & \textbf{Purpose} & \textbf{Status codes}\\
+\midrule
+\endhead
+GET & \file{/health} & & API and database status & 200\\
+POST & \file{/auth/register} & & Sign up and open the session & 201, 400, 409, 429\\
+POST & \file{/auth/login} & & Log in & 200, 400, 401, 429\\
+POST & \file{/auth/logout} & & Log out & 204\\
+GET & \file{/auth/me} & & Current user, or \code{\{ user: null \}} & 200\\
+GET & \code{/spots?q\&bruit\&wifi\&\allowbreak prises\&clim\&budget\&\allowbreak ouvert\&type\&lat\&lng} & & Filtered list, sorted by distance & 200, 400\\
+GET & \file{/spots/:id} & & Place details & 200, 400, 404\\
+POST & \file{/spots} & $\checkmark$ & Add a place (status “à vérifier”) & 201, 400, 401\\
+GET & \file{/spots/:id/live} & & Live Meter estimate & 200, 404\\
+GET & \file{/spots/:id/live/hourly} & & Usual crowd level per hour today & 200, 404\\
+POST & \file{/spots/:id/live-reports} & $\checkmark$ & “Je suis ici” & 201, 400, 401, 404, 429\\
+GET & \file{/spots/:id/reviews} & & Reviews of a place & 200, 404\\
+POST & \file{/spots/:id/reviews} & $\checkmark$ & Leave a review & 201, 400, 401, 404, 409\\
+PUT & \file{/reviews/:id} & $\checkmark$ & \textbf{Edit one’s own review (Objective 4)} & 200, 400, 401, 403, 404\\
+DELETE & \file{/reviews/:id} & $\checkmark$ & Delete one’s own review & 204, 401, 403, 404\\
+GET & \file{/me} & $\checkmark$ & Profile and counters & 200, 401\\
+PATCH & \file{/me} & $\checkmark$ & Change one’s display name & 200, 400, 401\\
+GET & \file{/me/favorites} & $\checkmark$ & My favourites & 200, 401\\
+PUT, DELETE & \file{/me/favorites/:spotId} & $\checkmark$ & Add or remove a favourite; repeating it changes nothing & 204, 401, 404\\
+GET & \file{/me/reviews} & $\checkmark$ & My reviews & 200, 401\\
+POST & \file{/contact} & & Contact message & 201, 400, 429\\
+\bottomrule
+\end{xltabular}
+}
+
+\subsection{One error format}
+
+Every error has the same shape, with messages in French that the interface shows as they are:
+
+\begin{lstlisting}
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Certains champs sont invalides.",
+    "details": [{ "field": "email", "message": "Adresse e-mail invalide." }]
+  }
+}
+\end{lstlisting}
+
+A \code{429} on \file{/live-reports} also returns \code{retryAfterSeconds}, \code{nextReportAllowedAt} and the \code{Retry-After} header, so the interface can say when the next report is allowed.
+
+% =====================================================================
+\section{Objective 4 in detail}\label{sec:o4}
+% =====================================================================
+
+Objective 4 turned the working prototype into a near-final product. Each part was built on its own Git branch and merged into \code{main} once its tests passed.
+
+\subsection{Finished pages and reusable components}\label{sec:o4-components}
+
+Before Objective 4, each form repeated the label, the hint, the error message and the accessibility wiring by hand. A missing \code{aria-describedby} meant a screen reader would not read the error. Now one component draws the field and one directive wires the input:
+
+\begin{lstlisting}
+<app-form-field label="Adresse e-mail" controlId="email" [error]="emailError()">
+  <input appFieldControl type="email" formControlName="email" />
+</app-form-field>
+\end{lstlisting}
+
+\begin{itemize}
+  \item \code{FormFieldComponent} draws the label, the hint and the error message.
+  \item The \code{appFieldControl} directive finds its parent field and sets \code{id}, \code{aria-describedby} and \code{aria-invalid} on the input.
+  \item \code{SpinnerComponent} shows progress inside submit buttons.
+  \item Login, sign-up, contact, add a place and the review form all use them. The form markup went from 183 to 131 lines, and no field can be left without its label or error link.
+\end{itemize}
+
+The 18 shared components are \code{Header}, \code{Footer}, \code{MobileNav}, \code{FilterBar}, \code{SpotCard}, \code{MapView}, \code{LiveMeter}, \code{ReportSheet}, \code{CrowdBadge}, \code{RatingBars}, \code{StarRating}, \code{ReviewForm}, \code{ReviewList}, \code{FormField}, \code{Spinner}, \code{EmptyState}, \code{SpotIllustration} and \code{ToastContainer}. Each one is in its own folder with a \file{.component.ts} file.
+
+\subsection{Dynamic data: editing a review}\label{sec:o4-update}
+
+The brief asks for display, creation \textbf{and update} of data. Reviews can now be edited from “Mes avis”.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.5\linewidth}\vspace{0pt}\centering\shot{edit-form.png}\caption{“Modifier” opens the same review form, already filled in.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}\vspace{0pt}\centering\shot{saved-card.png}\\[8pt]\shot[width=0.6\linewidth]{saved-toast.png}\caption{The saved review shows the date of the last edit, and the toast “Avis modifié.” confirms the save.}\end{subfigure}
+\caption{Editing a review from “Mes avis” (Objective 4).}
+\end{figure}
+
+\begin{description}[leftmargin=0pt, labelsep=0.5em]
+  \item[API.] \code{PUT /api/reviews/:id} uses the same Zod schema as creation. One helper checks that the review exists (404) and belongs to the user (403), for both \code{PUT} and \code{DELETE}, so the two rules cannot drift apart.
+  \item[Database.] Migration 002 adds \code{reviews.updated\_at}. \code{NULL} means never edited; existing rows are untouched.
+  \item[Client.] The edit reuses \code{ReviewFormComponent} with an \code{initial} input. Saving replaces the review in the list; readers of the place page see “(modifié)”.
+  \item[Tests.] The API suite covers editing one’s own review (200), someone else’s (403), an unknown id (404), invalid data (400) and a logged-out request (401).
+\end{description}
+
+\subsection{User experience}\label{sec:o4-ux}
+
+Every state of the interface is designed: errors, loading, waiting and small screens.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.29\linewidth}\centering\shot[height=7.4cm]{form-errors.png}\caption{Form errors: each field explains what is wrong and how to fix it.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}\centering\shot[height=7.4cm]{skeleton.png}\caption{Loading: skeleton cards keep the layout in place while the list loads.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.22\linewidth}\centering\shot[height=7.4cm]{phone-explorer.png}\caption{Phone: bottom tab bar and list/map toggle.}\end{subfigure}
+\caption{Designed states: errors, loading and phone navigation.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\shot[width=0.45\linewidth]{button-spinner.png}
+\caption{Waiting: the button shows a spinner and “Connexion…”, and cannot be pressed twice.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Animations:} place lists fade in one card after another, the meter counts up to its new value, the report sheet slides up, pages cross-fade, and pins pulse when a report is less than 15 minutes old.
+  \item \textbf{Reduced motion:} testing found that the stagger delays stayed on for users who ask for reduced motion. They are now removed too, so nothing waits or moves.
+  \item \textbf{Responsive:} tested at 375, 390, 768 and 1440\,px.
+  \item \textbf{Empty states} suggest which filter to drop, for example “Essayez sans le filtre « Prises » ?”.
+\end{itemize}
+
+\subsection{Performance and Lighthouse}\label{sec:o4-perf}
+
+\code{npm run lighthouse} audits 4 pages on the production build, on mobile (Lighthouse’s default: slow 4G and a CPU 4 times slower) and on desktop. Scores change from one run to the next, so each page is audited 3 times and the \textbf{median} run is kept. The HTML reports are in \file{docs/lighthouse/}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{lh-fiche-desktop-gauges.png}\caption{Place page, desktop: 100 · 100 · 100 · 100.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{lh-explorer-desktop-gauges.png}\caption{Explorer, desktop: 94 · 97 · 100 · 100.}\end{subfigure}
+\caption{Lighthouse scores: performance, accessibility, best practices, SEO.}
+\end{figure}
+
+\subsubsection{Performance score, before and after}
+
+\begin{xltabular}{\linewidth}{@{}lrrrY@{}}
+\toprule
+\textbf{Page} & \textbf{Desktop before} & \textbf{Desktop after} & \textbf{Mobile after} & \textbf{Accessibility · Best practices · SEO}\\
+\midrule
+\endhead
+Home & 96 & \textbf{100} & 81 & 100 · 100 · 100\\
+Explorer & 60 & \textbf{94} & 71 & 100 · 100 · 100 (accessibility 97 on desktop)\\
+Place page & 58 & \textbf{100} & 78 & 100 · 100 · 100\\
+Login & 98 & \textbf{100} & 86 & 100 · 100 · 100\\
+\bottomrule
+\end{xltabular}
+
+{\small\color{texte2} “Before” is our first audit, a single run. SEO was 91 to 92, and the place page had a layout shift of 0.13 on mobile.}
+
+\subsubsection{Measured timings, after}
+
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Page} & \textbf{Device} & \textbf{First paint (FCP)} & \textbf{Largest paint (LCP)} & \textbf{Blocking (TBT)} & \textbf{Shift (CLS)}\\
+\midrule
+Home & Desktop & 0.2 s & 0.8 s & 40 ms & 0.003\\
+Explorer & Desktop & 0.2 s & 1.6 s & 40 ms & 0\\
+Place page & Desktop & 0.2 s & 0.8 s & 20 ms & 0\\
+Login & Desktop & 0.2 s & 0.8 s & 50 ms & 0\\
+\midrule
+Home & Mobile & 0.8 s & 3.0 s & 530 ms & 0\\
+Explorer & Mobile & 0.8 s & 3.3 s & 960 ms & 0\\
+Place page & Mobile & 0.8 s & 3.2 s & 590 ms & 0\\
+Login & Mobile & 0.8 s & 2.9 s & 380 ms & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{What we changed}
+\begin{itemize}
+  \item \textbf{Compression:} Express now gzips the API answers and the static files.
+  \item \textbf{Caching:} files with a hash in their name are cached for a year; \file{index.html} is always checked again, so a new version is picked up at once.
+  \item \textbf{Map on demand:} Leaflet’s styles and the pin styles moved to a separate \file{map.css}, loaded the first time a map is shown. The global CSS went from 21\,kB to 9\,kB. The maps use Angular’s \code{@defer}: \code{on idle} in the Explorer, so the list comes first, and \code{on viewport} on the place page, where the mini map is below the fold and Leaflet is not downloaded at all on load.
+  \item \textbf{No layout shift:} \code{<main>} is at least one screen tall, so the footer no longer jumps down. CLS is now 0 or close to it everywhere.
+  \item \textbf{SEO:} a \file{robots.txt} file (91 $\rightarrow$ 100).
+  \item \textbf{Already in place:} each page is lazy-loaded (1 to 11\,kB), SVG illustrations of a few hundred bytes instead of photos, self-hosted \code{woff2} fonts with the Latin subset only, 100\,kB of JavaScript and CSS on first load against a 500\,kB budget. On the API, the meter for $N$ places costs 3 SQL queries, whatever $N$ is.
+\end{itemize}
+
+\subsubsection{What is left, and why}
+\begin{itemize}
+  \item \textbf{Mobile performance (71 to 86):} the remaining cost is blocking time, mostly Angular starting up on a CPU slowed down 4 times. Server-side rendering or prerendering would be the next step; we kept it for later.
+  \item \textbf{Explorer accessibility 97 on desktop:} Lighthouse’s target-size rule flags map pins that overlap. WCAG 2.5.8 allows this when an equivalent control exists, and the list next to the map offers exactly the same actions. Grouping close pins would remove the overlap.
+  \item \textbf{Explorer LCP (1.6\,s):} its largest element is the OpenStreetMap background, downloaded from an outside server.
+\end{itemize}
+
+\subsection{Clean code}\label{sec:o4-code}
+\begin{itemize}
+  \item \textbf{Prettier} formats the whole codebase (100 columns, single quotes). \code{npm run lint} runs the format check, then ESLint and the type-check on both sides.
+  \item \textbf{ESLint} includes the Angular template accessibility rules.
+  \item TypeScript \code{noUnusedLocals} and \code{noUnusedParameters}: an unused import or variable now fails the build.
+  \item Templates of the bigger components moved to their own \file{.html} files. Comments explain why the code does something, not what it does.
+\end{itemize}
+
+% =====================================================================
+\section{Tests and quality}\label{sec:quality}
+% =====================================================================
+
+\subsection{Automated tests}
+
+\begin{xltabular}{\linewidth}{@{}P{2.4cm}P{2.6cm}rY@{}}
+\toprule
+\textbf{Suite} & \textbf{Tool} & \textbf{Tests} & \textbf{What it covers}\\
+\midrule
+\endhead
+Server, unit & Vitest & 31 & \code{computeOccupancy} (the 47\,\% example, the 2-hour window, a report “from the future”), thresholds, reliability, filters turned into SQL (including an injection attempt), Tunis time, distances\\
+API & Vitest, Supertest & 42 & Every resource: auth (\code{httpOnly} cookie, identical 401, 409), places (filters, accents, distance sort, 404, validated creation), Live Meter (live, usual, none, 429, double click), reviews (409, edit, 403), favourites, profile, contact, JSON errors, CSP header\\
+Angular & Vitest & 75 & \code{SpotCard}, \code{FilterBar} (debounce), \code{LiveMeter}, the “Je suis ici” sheet, the review form, \code{FormField}, add a place (\code{FormArray}), \code{AuthService} and the guard, utilities\\
+End-to-end & Playwright, axe-core & 20 & The 3 journeys, the guard, keyboard use, the accessibility audit. A test fails if any error appears in the browser console\\
+\midrule
+\textbf{Total} & & \textbf{168} & All passing\\
+\bottomrule
+\end{xltabular}
+
+API tests run on a separate \code{spotfinder\_test} database, so they never touch the demo data.
+
+\subsection{Browsers}\label{sec:browsers}
+
+Objective 4 results, on the production build (\code{npm run preview}):
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Browser} & \textbf{End-to-end result}\\
+\midrule
+Chrome (Windows), including the 12-page accessibility audit & 20/20\\
+Edge & 7/7\\
+Firefox & 7/7\\
+WebKit (Safari’s engine), after the fix below & 6/6\\
+Phone (Pixel 7, Chrome) & 4/4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accessibility audit runs once, in Chrome, because the HTML is the same in every browser. Page cross-fades are turned off in WebKit browsers, because Playwright’s WebKit crashed on the View Transitions API. We could not test a real Safari (no Mac).
+
+\begin{callout}[orangetexte]
+\textbf{The bug the browser tests found: a blank page in Safari.} On the production build in WebKit, the page stayed blank. Our security headers (helmet’s defaults) ask browsers to upgrade every request to HTTPS. Safari does it even on \file{http://localhost}, so it asked for our own scripts at \file{https://localhost:3000}, which does not exist. Chrome, Edge and Firefox treat localhost as secure, so only WebKit showed the problem. The header is now sent only when the site is served over HTTPS, and an API test checks it.
+\end{callout}
+
+\subsection{Accessibility (WCAG 2.1 AA)}\label{sec:a11y}
+\begin{itemize}
+  \item \textbf{axe-core: 0 violations} on 12 pages: home, Explorer with and without filters, place page, login, sign-up, about, 404, add a place, profile, favourites, my reviews.
+  \item \textbf{Contrast} measured for every colour of the style guide, all at least 4.5:1. Examples: text 13.6:1, button 5.7:1, badges Calme 6.6:1, Modéré 6.6:1, Saturé 5.9:1, orange text 4.5:1.
+  \item \textbf{Keyboard:} an “Aller au contenu” skip link, focus always visible, map pins reachable with Tab, the \code{/} key opens the search, Esc closes the report sheet, and the pin can be placed with the keyboard in “Add a place”.
+  \item \textbf{Screen readers:} \code{header}, \code{nav}, \code{main} and \code{footer} landmarks, one \code{h1} per page, a label on every field, the meter exposed as \code{role="meter"}, results, meter and toasts announced with \code{aria-live}, and focus moved to the content on each page change.
+  \item Colour is never used alone, no text is below 14\,px, and animations stop with \code{prefers-reduced-motion}. The list is always an alternative to the map.
+\end{itemize}
+
+\subsection{Security}
+\begin{itemize}
+  \item Passwords hashed with bcrypt (cost 10). The JWT is in an \code{httpOnly}, \code{SameSite=Lax} cookie, plus \code{Secure} in production.
+  \item Login takes the same time whether the e-mail exists or not, so no one can find out which accounts exist.
+  \item Zod validates every input on the server; SQL is always parameterised, never built by joining strings.
+  \item Content Security Policy and security headers (helmet), CORS limited to the client’s address, rate limits on login, contact and reports.
+  \item After login, redirects only go to internal paths. No secrets in Git: \file{.env} is ignored and \file{.env.example} is committed.
+\end{itemize}
+
+% =====================================================================
+\section{Fidelity to the mockups}\label{sec:design}
+% =====================================================================
+
+The brief asks for a site visually faithful to our Objective 2 mockups. The colours, fonts and sizes come from the style guide through one tokens file.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{figma-explorer-desktop.png}\caption{Figma mockup (Objective 2).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering\shot{02-explorer.png}\caption{Built (production build).}\end{subfigure}
+\caption{The Explorer on desktop: mockup and result.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.22\linewidth}\centering\shot{figma-fiche-mobile.png}\caption{Place page, mockup.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.22\linewidth}\centering\shot{04-fiche-mobile.png}\caption{Place page, built.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.22\linewidth}\centering\shot{figma-signaler-affluence-mobile.png}\caption{Report sheet, mockup.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.22\linewidth}\centering\shot{05-je-suis-ici-mobile.png}\caption{Report sheet, built.}\end{subfigure}
+\caption{Phone screens: mockups and results.}
+\end{figure}
+
+\subsection{Deliberate differences}
+
+Agreed by the team at the planning stage, or listed here so nothing changed silently:
+
+\begin{enumerate}
+  \item \textbf{Meter labels:} the mockup showed “15\,\% · Silencieux” and “40\,\% · Calme”, which do not follow the brief’s thresholds. We follow the brief (Calme, Modéré, Saturé; 40\,\% is Modéré). Noise stays a separate equipment attribute.
+  \item \textbf{A colour for “Modéré”:} the style guide only had green for Calme and orange for Saturé. We added an amber, checked its contrast, and always show it with the word.
+  \item \textbf{Map pins} show 1, 2 or 3 bars as well as a colour, so the level is readable without colour. Text labels hide when zoomed out so they do not overlap.
+  \item \textbf{Distance} is measured from SUP’COM (“350 m de SUP’COM”) as long as the user does not share their position.
+  \item \textbf{Places “à vérifier”} appear in the Explorer with a badge. Without an admin page they would otherwise never appear.
+  \item \textbf{Fonts are self-hosted} instead of loaded from Google Fonts: the same fonts, without a request that blocked the first paint on a slow network.
+  \item \textbf{\code{GET /api/auth/me}} answers \code{200 \{ user: null \}} when logged out instead of \code{401}, so the browser console does not show an error on every visit.
+  \item \textbf{The whole API in Phase 1:} it was fully specified during planning, so it was written in one go. The user-facing features then each got their own branch.
+\end{enumerate}
+
+% =====================================================================
+\section{Teamwork and Git}\label{sec:teamwork}
+% =====================================================================
+
+\subsection{Group 6}
+
+\begin{xltabular}{\linewidth}{@{}P{3cm}P{4.2cm}Y@{}}
+\toprule
+\textbf{Member} & \textbf{Role} & \textbf{Main contributions}\\
+\midrule
+\endhead
+Salem Essid & Back end, data and delivery & Express API and its layers, PostgreSQL schema and seed, Live Meter formula, server tests, Lighthouse, Git workflow\\
+Hajer Kammoun & Front end, design and accessibility & Figma mockups and style guide, Angular pages and shared components, responsive layout, accessibility and browser checks\\
+\bottomrule
+\end{xltabular}
+
+We wrote our decisions down in \file{CLAUDE.md} (the project conventions) and \file{docs/ai-log.md} (who did what, phase by phase). One branch per feature keeps each person’s work visible in the history, and \code{main} always works.
+
+\subsection{How we worked: phases}
+
+\begin{xltabular}{\linewidth}{@{}P{3.6cm}Y@{}}
+\toprule
+\textbf{Phase} & \textbf{Content}\\
+\midrule
+\endhead
+0 · Plan & Read the brief and the mockups; folder structure, libraries, API list, work order; conventions file\\
+1 · Skeleton & Workspaces, Docker, schema, seed, the full API with tests, Angular skeleton, design tokens\\
+2 · Explorer & Filter bar, place cards, map, list and map in sync\\
+3 · Live Meter & \code{computeOccupancy}, place page, meter, “Je suis ici”\\
+4 · Accounts & Login, sign-up, member area, favourites, reviews\\
+5 · Forms and home & Add a place, about and contact, home page, 404\\
+6 · Quality & End-to-end tests in 5 browsers, accessibility audit, local fonts, focus handling\\
+7 · Docs & README, screenshots, AI log\\
+Objective 4 & Lighthouse and fixes, review editing, form components, animations, Prettier, full re-test, presentation\\
+\bottomrule
+\end{xltabular}
+
+\subsection{Git workflow}
+
+\code{main} always works. Each phase or feature has its own branch, merged with \code{--no-ff} so it stays visible in the history. Commit messages follow Conventional Commits (\code{feat:}, \code{fix:}, \code{test:}, \code{docs:}, \code{chore:}). The history has \textbf{64 commits}, including \textbf{16 merges}, one per branch.
+
+\begin{xltabular}{\linewidth}{@{}P{5.6cm}Y@{}}
+\toprule
+\textbf{Branch} & \textbf{Content}\\
+\midrule
+\endhead
+\file{feat/skeleton} & Workspaces, Docker, schema, seed, full API, Angular skeleton, design tokens\\
+\file{feat/explorer} & Explorer, filters, map\\
+\file{feat/live-meter} & Place page, Live Meter, “Je suis ici”\\
+\file{feat/auth-account} & Login, sign-up, member area, favourites, reviews\\
+\file{feat/add-spot-contact} & Add a place, about and contact, home page, 404\\
+\file{chore/quality-pass} & Multi-browser end-to-end tests, accessibility audit, local fonts, focus handling\\
+\file{docs/readme}, \file{docs/readme-english} & README, screenshots, AI log; README in English\\
+\file{perf/lighthouse} & Objective 4: Lighthouse script, compression, caching, map on demand, layout shift\\
+\file{feat/review-editing} & Objective 4: edit a review\\
+\file{feat/form-components} & Objective 4: \code{FormFieldComponent}, \code{appFieldControl}, \code{SpinnerComponent}\\
+\file{feat/ui-polish} & Objective 4: staggered list animations, reduced-motion fix\\
+\file{chore/code-quality} & Objective 4: Prettier, format check, no unused variables\\
+\file{fix/webkit-https-upgrade} & Objective 4: blank page in Safari over plain HTTP\\
+\file{docs/objective-4}, \file{docs/team-group-6} & Objective 4 README section, Lighthouse reports, screenshots, team and roles\\
+\bottomrule
+\end{xltabular}
+
+% =====================================================================
+\section{AI usage (Utilisation de l’IA)}\label{sec:ai}
+% =====================================================================
+
+Our teacher allows AI tools as long as their use is documented. We used \textbf{Claude Code} (model Claude Opus 5.5, by Anthropic) in VS Code. It worked from a brief we wrote (\file{descProjt.md}) and conventions we agreed on (\file{CLAUDE.md}). Every commit written with the assistant carries a \code{Co-Authored-By: Claude} line, so \code{git log} shows it, and \file{docs/ai-log.md} records each phase.
+
+\subsection{What the team did}
+\begin{itemize}
+  \item Objectives 1 and 2: the idea, the requirements, the data model, the sitemap, the Figma mockups and the style guide.
+  \item The Objective 3 brief: priorities, the Live Meter specification (formula, thresholds, 15-minute rule), quality requirements.
+  \item The architecture decisions: Docker first, the dev proxy, the Node version, a private repository, distances from SUP’COM, the demo refresh command.
+  \item Approval of each plan, review of the changes, manual testing and the oral defence.
+\end{itemize}
+
+\subsection{What Claude Code did}
+\begin{itemize}
+  \item Proposed the architecture, the libraries and the API, and pointed out inconsistencies in the brief and the mockups.
+  \item Wrote the code (client, server, SQL, seed), the unit, API and end-to-end tests, the configuration and the README.
+  \item Ran the application, took screenshots to compare with the mockups, and fixed what was wrong.
+  \item Objective 4: ran Lighthouse and acted on it, added review editing, the form components and the animations, set up Prettier, re-ran every test suite in five browsers, and drafted the presentation and this report.
+\end{itemize}
+
+\textbf{How we checked it:} every phase was tested with automated tests and by using the site. The code is commented where the reason is not obvious, so that each of us can explain it orally.
+
+\textbf{Limits:} AI can make mistakes or questionable choices, and we remain responsible for the code we hand in. The demo data is fictional.
+
+% =====================================================================
+\section{Limits and next steps}\label{sec:limits}
+% =====================================================================
+
+\subsection{Known limits}
+\begin{itemize}
+  \item Mobile Lighthouse performance is 71 to 86, because of Angular’s start-up time on a slow CPU.
+  \item Places “à vérifier” have no moderation screen yet, although the \code{admin} role exists in the model.
+  \item Contact messages are stored in the database, not sent by e-mail.
+  \item The OpenStreetMap background needs an Internet connection. The list works without it.
+  \item End-to-end tests write to the development database: \code{npm run db:reset} cleans it afterwards.
+  \item We could not test on a real Safari, only on WebKit through Playwright.
+\end{itemize}
+
+\subsection{Next steps, most useful first}
+\begin{enumerate}
+  \item \textbf{“Best time to go”} and a crowd-by-hour chart on the place page. The API is ready: \file{GET /api/spots/:id/live/hourly} returns the average per hour and the quietest upcoming hour.
+  \item \textbf{“Near me”} in the Explorer, using the browser’s position if the user agrees: “350 m de vous” instead of “de SUP’COM”.
+  \item \textbf{Moderation} of places “à vérifier” by an administrator.
+  \item \textbf{A real-time meter} with Server-Sent Events, instead of refreshing every minute.
+  \item \textbf{Prerendering} to raise the mobile Lighthouse score.
+  \item \textbf{Grouping close pins} on the map, which also fixes the target-size warning.
+  \item \textbf{Contributor badges, dark mode} (the colours are already in one tokens file) and an \textbf{offline favourites list}.
+\end{enumerate}
+
+% =====================================================================
+\section{Running the project}\label{sec:run}
+% =====================================================================
+
+Requirements: Node.js 24 (see \file{.nvmrc}) and Docker Desktop running. PostgreSQL 14 or later also works without Docker (\code{npm run dev:local-db}, see the README).
+
+\begin{lstlisting}
+git clone https://github.com/SalemEssid/spotfinder.git && cd spotfinder
+npm install
+# database (Docker), migrations, demo data, API on :3000, Angular on :4200
+npm run dev
+\end{lstlisting}
+
+Open \file{http://localhost:4200}. No \file{.env} file is needed in development.
+
+\begin{description}[leftmargin=0pt, labelsep=0.5em]
+  \item[Demo account.] E-mail \code{demo@spotfinder.tn}, password \code{SpotFinder2026}. The login page has a “Remplir avec le compte démo” button. This account has 3 favourites and 2 reviews.
+  \item[Before a demo.] \code{npm run demo:refresh} regenerates the recent crowd reports, which expire after 2 hours. Accounts, reviews and favourites are kept.
+\end{description}
+
+\begin{xltabular}{\linewidth}{@{}P{4.4cm}Y@{}}
+\toprule
+\textbf{Command} & \textbf{What it does}\\
+\midrule
+\endhead
+\code{npm run dev} & Start everything (Docker, API, Angular)\\
+\code{npm test} & Server unit and API tests, then Angular tests\\
+\code{npm run e2e} & End-to-end tests in Chrome, Edge, Firefox, WebKit and a phone viewport\\
+\code{npm run lint} & Prettier check, ESLint and type-check on both sides\\
+\code{npm run preview} & Production version: compiled Angular served by Express on port 3000\\
+\code{npm run lighthouse} & Lighthouse audit of 4 pages, mobile and desktop (after \code{npm run preview})\\
+\code{npm run db:reset} & Wipe and re-create the demo data\\
+\code{npm run screenshots} & Regenerate the README screenshots\\
+\bottomrule
+\end{xltabular}
+
+\end{document}
