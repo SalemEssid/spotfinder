@@ -85,6 +85,7 @@ The login page has a "Remplir avec le compte démo" (fill in the demo account) b
 | `npm run preview`      | production version: compiled Angular served by Express on http://localhost:3000                   |
 | `npm run screenshots`  | regenerate the screenshots of this README                                                         |
 | `npm run lighthouse`   | Lighthouse audit of 4 pages, mobile and desktop (run `npm run preview` first)                     |
+| `npm run demo:video`   | record the captioned demo video (API calls and database rows on screen; see the script's header)  |
 | `npm run format`       | format the code with Prettier (`npm run lint` checks it)                                          |
 
 > Demo crowd reports are dated relative to when the database was seeded and expire after 2 hours:
