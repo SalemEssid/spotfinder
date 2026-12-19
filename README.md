@@ -74,19 +74,19 @@ The login page has a "Remplir avec le compte démo" (fill in the demo account) b
 
 ### Useful commands
 
-| Command                | What it does                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | start everything (Docker + API + Angular)                                                         |
-| `npm run db:reset`     | wipe and re-create the demo data                                                                  |
-| `npm run demo:refresh` | **before a demo**: regenerate only the recent crowd reports (keeps accounts, reviews, favourites) |
-| `npm test`             | server unit and API tests, then Angular tests (the database must be running)                      |
-| `npm run e2e`          | end-to-end tests in Chrome, Edge, Firefox, WebKit and on a phone viewport                         |
-| `npm run lint`         | ESLint + TypeScript type-check, both parts                                                        |
-| `npm run preview`      | production version: compiled Angular served by Express on http://localhost:3000                   |
-| `npm run screenshots`  | regenerate the screenshots of this README                                                         |
-| `npm run lighthouse`   | Lighthouse audit of 4 pages, mobile and desktop (run `npm run preview` first)                     |
-| `npm run demo:video`   | record the captioned demo video (API calls and database rows on screen; see the script's header)  |
-| `npm run format`       | format the code with Prettier (`npm run lint` checks it)                                          |
+| Command                | What it does                                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | start everything (Docker + API + Angular)                                                                 |
+| `npm run db:reset`     | wipe and re-create the demo data                                                                          |
+| `npm run demo:refresh` | **before a demo**: regenerate only the recent crowd reports (keeps accounts, reviews, favourites)         |
+| `npm test`             | server unit and API tests, then Angular tests (the database must be running)                              |
+| `npm run e2e`          | end-to-end tests in Chrome, Edge, Firefox, WebKit and on a phone viewport                                 |
+| `npm run lint`         | ESLint + TypeScript type-check, both parts                                                                |
+| `npm run preview`      | production version: compiled Angular served by Express on http://localhost:3000                           |
+| `npm run screenshots`  | regenerate the screenshots of this README                                                                 |
+| `npm run lighthouse`   | Lighthouse audit of 4 pages, mobile and desktop (run `npm run preview` first)                             |
+| `npm run demo:video`   | record the narrated demo video (Windows voice, with `npm run preview` running; see `scripts/demo-video/`) |
+| `npm run format`       | format the code with Prettier (`npm run lint` checks it)                                                  |
 
 > Demo crowd reports are dated relative to when the database was seeded and expire after 2 hours:
 > run `npm run demo:refresh` just before presenting. Without recent reports the meter shows the

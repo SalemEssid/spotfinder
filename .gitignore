@@ -15,7 +15,7 @@ out-tsc/
 # Tooling
 test-results/
 playwright-report/
-demo-video/
+/demo-video/
 *.log
 .DS_Store
 Thumbs.db
