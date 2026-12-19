@@ -19,7 +19,7 @@ fs.mkdirSync(FR, { recursive: true });
 const BASE = 'http://localhost:3000';
 const SPOT_ID = 9;
 const GAP = 0.4; // seconds of silence after each line
-const { durations } = JSON.parse(
+const { durations, engine } = JSON.parse(
   fs.readFileSync(path.join(OUT, 'audio', 'durations.json'), 'utf8'),
 );
 const SUB = Object.fromEntries(SEGMENTS.map((s) => [s.id, s.sub]));
@@ -140,6 +140,16 @@ await page.route(BASE + '/__asset/phone.png', (r) =>
 );
 await page.goto(BASE + '/__stage', { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
+const VOICE = engine === 'piper' ? 'Piper, offline neural text-to-speech' : 'Windows speech engine';
+await page.evaluate(
+  (v) =>
+    window.stage.credit(
+      'Narration: synthetic voice (' +
+        v +
+        '). Screen recorded automatically with Playwright on the production build, with the demo data.',
+    ),
+  VOICE,
+);
 const app = page.frameLocator('#app');
 const appFrame = () => page.frame({ name: 'app' });
 const st = (fn, ...args) =>
