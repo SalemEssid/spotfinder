@@ -34,7 +34,8 @@ window.encodeAll = async ({ fps, lead, vbps, limit }) => {
     const buf = await oac.decodeAudioData(await (await fetch('/audio/' + seg.id + '.wav')).arrayBuffer());
     const src = oac.createBufferSource(); src.buffer = buf; src.connect(master); src.start(lead + seg.start);
   }
-  master.gain.setValueAtTime(1, Math.max(0, total - 1.5));
+  master.gain.setValueAtTime(0.7, 0); // headroom: voice engines normalise every line to full scale
+  master.gain.setValueAtTime(0.7, Math.max(0, total - 1.5));
   master.gain.linearRampToValueAtTime(0, total - 0.1);
   const mixed = await oac.startRendering();
   const aChunks = []; let aDesc = null;

@@ -277,7 +277,7 @@ body.cine #top { opacity: 0; }
       <div class="meta"><b>Group 6</b> · Salem Essid &amp; Hajer Kammoun<br>Projet Web · SUP’COM<br><code>github.com/SalemEssid/spotfinder</code></div>
     </div>
   </div>
-  <p class="disc in">Narration: synthetic voice (Windows speech engine). Screen recorded automatically with Playwright on the production build, with the demo data.</p>
+  <p class="disc in" id="disc">Narration: synthetic voice (Windows speech engine). Screen recorded automatically with Playwright on the production build, with the demo data.</p>
 </div>
 
 <script>
@@ -301,8 +301,9 @@ body.cine #top { opacity: 0; }
       if (flash) { const el = $('#url'); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
     },
     sub(t, full) {
-      const s = $('#sub'); s.classList.toggle('full', !!full);
-      if (!t) { s.classList.add('off'); return; }
+      const s = $('#sub');
+      if (!t) { s.classList.add('off'); return; } // fade out where it is: no jump
+      s.classList.toggle('full', !!full);
       s.classList.add('off');
       setTimeout(() => { s.querySelector('span').innerHTML = fmt(t); s.classList.remove('off'); }, 180);
     },
@@ -350,6 +351,7 @@ body.cine #top { opacity: 0; }
       tx = Math.min(0, Math.max(VP.w - VP.w * s, tx)); ty = Math.min(0, Math.max(VP.h - VP.h * s, ty));
       z.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
     },
+    credit(t) { $('#disc').textContent = t; },
     pulseSide(on) { $('#side').classList.toggle('pulse', on); },
     reset() {
       $('#calls').innerHTML = '<div class="empty">Waiting for the first request…</div>';
